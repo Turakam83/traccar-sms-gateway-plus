@@ -108,8 +108,8 @@ android {
         register("redmi") {
             applicationId = "org.traccar.gateway.redmi"
             manifestPlaceholders["appInstallLocation"] = "internalOnly"
-            versionCode = 33
-            versionName = "7.0.4-plus.1"
+            versionCode = 34
+            versionName = "7.0.4-plus.2"
         }
     }
 

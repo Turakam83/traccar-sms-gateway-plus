@@ -33,6 +33,8 @@ Teste la migration depuis ton logiciel avec un SMS court, puis un texte de plus 
 
 Dans la configuration de la passerelle, **Configurer le fonctionnement en arrière-plan** ouvre les réglages de batterie. Sur Xiaomi, vérifie **Sans restriction** et **Démarrage automatique**. Après un redémarrage, déverrouille le téléphone une première fois. Après un **Forcer l’arrêt** dans Android, rouvre Plus pour reprendre. Le **Journal de diagnostic** indique les reprises et les erreurs.
 
+La version **7.0.4-plus.2** fiabilise la détection du rôle d’application SMS par défaut sur Android récent. Le journal indique désormais `history saved` lorsque le SMS envoyé via l’API est enregistré dans la base Android, puis `history status updated: sent` lorsque son statut est mis à jour. La ligne `history delegated to Android: SMS role not held` signifie que l’écriture est confiée au système. Installe la mise à jour par-dessus Plus pour conserver tes réglages, puis teste un nouveau SMS. Les essais sur émulateur valident l’enregistrement et l’affichage ; la résolution du problème signalé sur Redmi Note 14 reste à confirmer sur cet appareil.
+
 ## English
 
 Traccar SMS Gateway Plus turns an Android phone into a local network SMS gateway. It uses the phone’s SIM and supports existing HTTP clients.
@@ -61,6 +63,8 @@ Both apps can be installed side by side. To switch back, turn off the Plus gatew
 Test from your client with a short SMS, then with a message longer than 160 characters containing accented text, emoji, and a line break. Check the received text and, if you use status tracking, the Android send result. On dual-SIM phones, also check the configured `slot`.
 
 In the gateway settings, **Configure background operation** opens battery settings. On Xiaomi, check **No restrictions** and **Background autostart**. Unlock the phone once after rebooting. After an Android **Force stop**, reopen Plus to resume. The **Diagnostic journal** records recovery and errors.
+
+Version **7.0.4-plus.2** improves default SMS role detection on recent Android versions. The journal now records `history saved` when an API SMS is inserted into Android’s SMS database, followed by `history status updated: sent` when its status is updated. `history delegated to Android: SMS role not held` means the system is responsible for saving it. Install the update over Plus to preserve your settings, then test a new SMS. Emulator checks confirm saving and display; resolution of the reported Redmi Note 14 issue still needs confirmation on that device.
 
 <a id="api-http"></a>
 

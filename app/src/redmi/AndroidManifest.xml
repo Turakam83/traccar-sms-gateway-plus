@@ -7,7 +7,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
 
-    <queries tools:node="remove" />
+    <queries tools:node="replace">
+        <intent>
+            <action android:name="android.provider.Telephony.SMS_DELIVER" />
+        </intent>
+    </queries>
 
     <application android:label="@string/redmi_launcher_name" tools:replace="android:label">
         <activity android:name="org.traccar.gateway.GatewayActivity" android:exported="false" />

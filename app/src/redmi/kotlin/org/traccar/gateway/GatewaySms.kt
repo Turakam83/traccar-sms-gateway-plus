@@ -6,6 +6,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.PendingIntent
+import android.app.role.RoleManager
 import android.content.BroadcastReceiver
 import android.content.ContentValues
 import android.content.Context
@@ -76,8 +77,10 @@ internal class GatewaySms(private val context: Context) {
         }
 
         try {
-            if (Sms.getDefaultSmsPackage(context) == context.packageName) {
+            if (context.holdsSmsRole()) {
                 createHistory(id, destination, message, manager.subscriptionId)
+            } else {
+                journal.record("SMS $id history delegated to Android: SMS role not held")
             }
         } catch (error: Exception) {
             reject(id, "history creation", error)
@@ -111,6 +114,7 @@ internal class GatewaySms(private val context: Context) {
             runCatching { context.contentResolver.delete(uri, null, null) }
             throw error
         }
+        journal.record("SMS $id history saved")
         refreshConversations()
         refreshMessages()
     }
@@ -136,12 +140,24 @@ internal class GatewaySms(private val context: Context) {
     }
 }
 
+// Match the role check used by MainActivity on modern Android. Package discovery
+// can be filtered even when the app actually holds the SMS role.
+private fun Context.holdsSmsRole(): Boolean {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        val roles = getSystemService(RoleManager::class.java)
+        if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_SMS)) {
+            return roles.isRoleHeld(RoleManager.ROLE_SMS)
+        }
+    }
+    return Sms.getDefaultSmsPackage(this) == packageName
+}
+
 internal object GatewaySmsHistory {
     @Synchronized
     fun sync(context: Context, id: String) {
         val journal = GatewayJournal.get(context)
         try {
-            if (Sms.getDefaultSmsPackage(context) != context.packageName) return
+            if (!context.holdsSmsRole()) return
             val request = journal.request(id) ?: return
             val uri = request.historyUri?.let(Uri::parse) ?: return
             val segments = request.status.segments
@@ -154,6 +170,7 @@ internal object GatewaySmsHistory {
             val updated = context.contentResolver.update(uri, ContentValues().apply { put(Sms.TYPE, type) },
                 "${Sms.TYPE} = ?", arrayOf(Sms.MESSAGE_TYPE_OUTBOX.toString()))
             if (updated > 0) {
+                journal.record("SMS $id history status updated: ${request.status.status}")
                 runCatching { context.messagesDB.updateType(checkNotNull(uri.lastPathSegment).toLong(), type) }
                     .onFailure { journal.record("SMS $id conversation cache update failed: ${it.javaClass.simpleName}") }
                 refreshConversations()
