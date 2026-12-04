@@ -33,7 +33,7 @@ Teste la migration depuis ton logiciel avec un SMS court, puis un texte de plus 
 
 Dans la configuration de la passerelle, **Configurer le fonctionnement en arrière-plan** ouvre les réglages de batterie. Sur Xiaomi, vérifie **Sans restriction** et **Démarrage automatique**. Après un redémarrage, déverrouille le téléphone une première fois. Après un **Forcer l’arrêt** dans Android, rouvre Plus pour reprendre. Le **Journal de diagnostic** indique les reprises et les erreurs.
 
-La version **7.0.4-plus.2** fiabilise la détection du rôle d’application SMS par défaut sur Android récent. Le journal indique désormais `history saved` lorsque le SMS envoyé via l’API est enregistré dans la base Android, puis `history status updated: sent` lorsque son statut est mis à jour. La ligne `history delegated to Android: SMS role not held` signifie que l’écriture est confiée au système. Installe la mise à jour par-dessus Plus pour conserver tes réglages, puis teste un nouveau SMS. Les essais sur émulateur valident l’enregistrement et l’affichage ; la résolution du problème signalé sur Redmi Note 14 reste à confirmer sur cet appareil.
+La version **7.0.4-plus.2** fiabilise la détection du rôle d’application SMS par défaut sur Android récent. Le journal indique désormais `history saved` lorsque le SMS envoyé via l’API est enregistré dans la base Android, puis `history status updated: sent` lorsque son statut est mis à jour. La ligne `history delegated to Android: SMS role not held` signifie que l’écriture est confiée au système. Installe la mise à jour par-dessus Plus pour conserver tes réglages, puis teste un nouveau SMS. Le correctif a été validé le 4 décembre 2026 sur un Redmi Note 14 sous HyperOS 2.0.209.0 : les SMS envoyés par l’API apparaissent dans les conversations et le journal confirme `history saved`, puis `history status updated: sent`.
 
 ## English
 
@@ -64,7 +64,7 @@ Test from your client with a short SMS, then with a message longer than 160 char
 
 In the gateway settings, **Configure background operation** opens battery settings. On Xiaomi, check **No restrictions** and **Background autostart**. Unlock the phone once after rebooting. After an Android **Force stop**, reopen Plus to resume. The **Diagnostic journal** records recovery and errors.
 
-Version **7.0.4-plus.2** improves default SMS role detection on recent Android versions. The journal now records `history saved` when an API SMS is inserted into Android’s SMS database, followed by `history status updated: sent` when its status is updated. `history delegated to Android: SMS role not held` means the system is responsible for saving it. Install the update over Plus to preserve your settings, then test a new SMS. Emulator checks confirm saving and display; resolution of the reported Redmi Note 14 issue still needs confirmation on that device.
+Version **7.0.4-plus.2** improves default SMS role detection on recent Android versions. The journal now records `history saved` when an API SMS is inserted into Android’s SMS database, followed by `history status updated: sent` when its status is updated. `history delegated to Android: SMS role not held` means the system is responsible for saving it. Install the update over Plus to preserve your settings, then test a new SMS. The fix was confirmed on December 4, 2026 on a Redmi Note 14 running HyperOS 2.0.209.0: API SMS appear in conversations and the journal confirms `history saved`, followed by `history status updated: sent`.
 
 <a id="api-http"></a>
 
